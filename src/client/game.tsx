@@ -252,7 +252,10 @@ const App = () => {
           <button
             key={t.id}
             aria-current={tab === t.id ? 'page' : undefined}
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              setToast(null);
+              setTab(t.id);
+            }}
           >
             <Icon name={t.icon} />
             <span>
