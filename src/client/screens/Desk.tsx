@@ -219,13 +219,14 @@ const Quick = () => {
 };
 
 const WeeklyPage = () => {
-  const s = useLoad<Weekly>('/api/weekly');
+  const [arc, setArc] = useState<number | null>(null);
+  const s = useLoad<Weekly>(arc ? `/api/weekly?arc=${arc}` : '/api/weekly');
   const [miss, setMiss] = useState<string | null>(null);
-  const answer = async (id: string) => {
+  const answer = async (week: number, id: string) => {
     try {
       const r = await request<{ correct: boolean; weekly: Weekly }>(
         '/api/weekly',
-        { answer: id }
+        { arc: week, answer: id }
       );
       s.setData(r.weekly);
       setMiss(
@@ -243,6 +244,23 @@ const WeeklyPage = () => {
       {(w) => (
         <>
           <p className="kicker">Weekly mega mystery</p>
+          {w.arcs.length > 1 && (
+            <div className="row" role="group" aria-label="Weeks">
+              {w.arcs.map((a) => (
+                <button
+                  key={a.arc}
+                  className="btn ghost"
+                  aria-pressed={a.arc === w.arc}
+                  onClick={() => {
+                    setMiss(null);
+                    setArc(a.arc);
+                  }}
+                >
+                  Week {a.arc}
+                </button>
+              ))}
+            </div>
+          )}
           <h3>{w.title}</h3>
           <p>{w.intro}</p>
           <ul className="tokens">
@@ -268,12 +286,12 @@ const WeeklyPage = () => {
             </div>
           ) : (
             <>
-              <h4>{w.question}</h4>
+              <h3>{w.question}</h3>
               {w.options.map((o) => (
                 <button
                   key={o.id}
                   className="question"
-                  onClick={() => void answer(o.id)}
+                  onClick={() => void answer(w.arc, o.id)}
                 >
                   {o.text}
                 </button>
@@ -298,7 +316,7 @@ const Community = ({ home, caseId }: { home: Home; caseId: string }) => {
         {home.detectives === 1 ? ' has' : 's have'} opened the case on this
         post.
       </p>
-      <h4>First-attempt scores</h4>
+      <h3>First-attempt scores</h3>
       <Loaded s={s}>
         {(list) =>
           list.length ? (
@@ -316,7 +334,7 @@ const Community = ({ home, caseId }: { home: Home; caseId: string }) => {
           )
         }
       </Loaded>
-      <h4>Theory room</h4>
+      <h3>Theory room</h3>
       <p>
         Compare readings of the evidence in the comments. Hide spoilers
         &gt;!like this!&lt;. Nothing in the game depends on posting, voting or
@@ -330,7 +348,7 @@ const Community = ({ home, caseId }: { home: Home; caseId: string }) => {
           Open the comments
         </button>
       )}
-      <h4>Evidence drops &amp; case ideas</h4>
+      <h3>Evidence drops &amp; case ideas</h3>
       <p className="fine">
         Fictional bulletins may appear as posts during the day; each is also
         filed in your case under Evidence. Moderators may keep a case ideas desk
@@ -400,7 +418,7 @@ const ProfilePage = ({
             </div>
           </dl>
           <p className="fine">One rest day a week never breaks your streak.</p>
-          <h4>Commendations</h4>
+          <h3>Commendations</h3>
           <ul className="awards">
             {p.achievements.map((a) => (
               <li key={a.id} data-earned={a.earned}>
@@ -411,7 +429,7 @@ const ProfilePage = ({
               </li>
             ))}
           </ul>
-          <h4>History</h4>
+          <h3>History</h3>
           {p.history.length === 0 ? (
             <Empty>No closed files yet.</Empty>
           ) : (
@@ -428,7 +446,7 @@ const ProfilePage = ({
               ))}
             </ul>
           )}
-          <h4>Settings</h4>
+          <h3>Settings</h3>
           <label className="toggle">
             <input
               type="checkbox"

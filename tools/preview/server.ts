@@ -5,6 +5,7 @@ import { memoryStore } from '../../src/server/store/memory';
 
 const reddit: RedditGateway = {
   username: async () => 'local_detective',
+  accountExists: async () => true,
   snoovatar: async () => undefined,
   isModerator: async () => true,
   createCasePost: async () => ({ id: 't3_preview', url: '/' }),

@@ -6,6 +6,8 @@ const absolute = (permalink: string) => `https://www.reddit.com${permalink}`;
 
 export const devvitReddit: RedditGateway = {
   username: () => reddit.getCurrentUsername(),
+  accountExists: async (name) =>
+    (await reddit.getUserByUsername(name)) !== undefined,
   snoovatar: (name) => reddit.getSnoovatarUrl(name),
   async isModerator(username) {
     const mods = await reddit

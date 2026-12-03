@@ -24,7 +24,7 @@ Nothing has been uploaded yet: the CLI on the build machine was not logged in.
 - [ ] Progress survives closing and reopening
 - [ ] Theory comment is created and stickied on new posts
 - [ ] Menu forms open and submit (schedule preview, manage cases, reset)
-- [ ] Scheduler fires at 00:01 and 14:00 UTC (`npx devvit logs <sub>`)
+- [ ] Scheduler fires at 00:01 and 14:00 UTC, and `account-sweep` hourly without errors (`npx devvit logs <sub>`)
 - [ ] "Post my verdict as a comment" works from a second account. Posting as the user may be restricted for unapproved apps; if it fails the player sees a message and nothing else is affected. Confirm against the current userActions documentation, and remove the button if it cannot work for judges
 - [ ] "Wear my rank as flair" works (user flair must be enabled in the subreddit)
 - [ ] Share sheet opens; snoovatar shows on Profile

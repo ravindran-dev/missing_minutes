@@ -826,6 +826,622 @@ const postoffice = () => (
   </>
 );
 
+const lighthouse = () => (
+  <>
+    <rect width="400" height="300" fill="#0d1624" />
+    <path d="M0 180q100-14 200 0t200 0v40H0z" fill="#152438" />
+    <path
+      d="M200 110L400 40v70zM200 110L0 60v55z"
+      fill="#f3dfae"
+      opacity=".1"
+    />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <path key={i} d={`M${i * 100} 0V215`} stroke={C.steel} strokeWidth="5" />
+    ))}
+    <rect y="215" width="400" height="85" fill="#39322c" />
+    <path d="M0 62h400M0 215h400" stroke={C.steel} strokeWidth="6" />
+    <Lamp x={200} y={130} />
+    <path
+      d="M170 196h60l8 30h-76z"
+      fill={C.steel}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <path
+      d="M176 196v-60q24-30 48 0v60z"
+      fill="#e9d79b"
+      fillOpacity=".45"
+      stroke={C.gold}
+      strokeWidth="3"
+    />
+    <circle
+      cx="200"
+      cy="150"
+      r="9"
+      fill={C.ink}
+      stroke={C.red}
+      strokeWidth="3"
+    />
+    <rect
+      x="30"
+      y="66"
+      width="50"
+      height="46"
+      fill={C.ink}
+      stroke={C.gold}
+      strokeWidth="3"
+    />
+    <path d="M38 80h32M38 90h24M38 100h28" stroke="#9fd0ae" />
+    <Paper x={48} y={206} w={44} h={28} tilt={-8} />
+    <ellipse cx="330" cy="90" rx="9" ry="15" fill="#8a7350" />
+    <path
+      d="M322 84q-30-18-26 12t26 8zM338 84q30-18 26 12t-26 8z"
+      fill="#b29a6e"
+      stroke={C.ink}
+    />
+    <circle cx="330" cy="86" r="3" fill={C.parch} />
+    <path d="M110 86h44" stroke={C.paper} strokeWidth="4" opacity=".6" />
+    <path d="M128 78l10 6-14 3z" fill="#e0832e" />
+    <rect
+      x="322"
+      y="214"
+      width="36"
+      height="24"
+      rx="5"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <path d="M330 222h20M330 230h20" stroke={C.steel} />
+    <Paper x={176} y={236} w={48} h={30} tilt={4} />
+  </>
+);
+
+const cafe = () => (
+  <>
+    <Room wall="#5a4136" floor="#3e3027" line={206} />
+    <path
+      d="M22 30h120v90H22z"
+      fill="#9db7bd"
+      stroke={C.parch}
+      strokeWidth="5"
+    />
+    <path d="M82 30v90" stroke={C.parch} strokeWidth="3" />
+    <rect
+      x="298"
+      y="44"
+      width="68"
+      height="162"
+      fill={C.wood}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <circle cx="308" cy="130" r="4" fill={C.gold} />
+    <path d="M318 62q12-14 24 0v10h-24z" fill={C.gold} />
+    <Paper x={38} y={78} w={34} h={26} tilt={-6} />
+    <path d="M122 84l8-18 8 18v10h-16z" fill={C.ink} stroke={C.parch} />
+    <Lamp x={200} y={140} />
+    <path
+      d="M130 168h140v10H130zM194 178v58M170 238h60"
+      stroke={C.wood2}
+      strokeWidth="8"
+      fill={C.wood2}
+    />
+    <path
+      d="M158 142h84l8 26H150z"
+      fill={C.parch}
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    {[0, 1, 2, 3].map((i) => (
+      <path
+        key={i}
+        d={`M${164 + i * 20} 144h10l1 11h-11zM${172 + i * 21} 156h11l1 11h-12z`}
+        fill={C.forest}
+      />
+    ))}
+    {[170, 188, 214, 232].map((x, i) => (
+      <path
+        key={x}
+        d={`M${x - 4} ${150 + (i % 2) * 8}l4-14 4 14z`}
+        fill={i % 2 ? C.ink : C.paper}
+        stroke={C.ink}
+      />
+    ))}
+    <rect
+      x="56"
+      y="208"
+      width="30"
+      height="22"
+      rx="4"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <circle cx="64" cy="218" r="4" fill={C.red} />
+    <ellipse
+      cx="340"
+      cy="228"
+      rx="30"
+      ry="22"
+      fill={C.steel}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <circle cx="356" cy="216" r="4" fill={C.paper} />
+    <path
+      d="M178 248h14v-10h-14zM208 252l16-5 3 9-16 5z"
+      fill={C.paper}
+      stroke={C.ink}
+    />
+  </>
+);
+
+const greenhouse = () => (
+  <>
+    <rect width="400" height="300" fill="#2c4436" />
+    {Array.from({ length: 9 }, (_, i) => (
+      <path
+        key={i}
+        d={`M${i * 50} 0V210M${i * 50} 0l25 30`}
+        stroke={C.parch}
+        opacity=".18"
+        strokeWidth="2"
+      />
+    ))}
+    <rect y="210" width="400" height="90" fill="#4a4338" />
+    <Lamp x={200} y={140} />
+    <path
+      d="M168 176h64l-6 46h-52z"
+      fill={C.paper}
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    <path d="M186 168h28l-4 16h-20z" fill="#a8643f" stroke={C.ink} />
+    {[-28, -10, 10, 28].map((a) => (
+      <path
+        key={a}
+        d={`M200 168q${a} -20 ${a * 1.3} -44`}
+        stroke="#8fbc7a"
+        strokeWidth="4"
+        fill="none"
+      />
+    ))}
+    <rect
+      x="46"
+      y="58"
+      width="18"
+      height="62"
+      rx="9"
+      fill={C.paper}
+      stroke={C.ink}
+    />
+    <path d="M55 112V76" stroke={C.red} strokeWidth="4" />
+    <rect
+      x="44"
+      y="208"
+      width="54"
+      height="26"
+      fill={C.steel}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <path
+      d="M52 214v14M62 214v14M72 214v14M82 214v14"
+      stroke="#e0662e"
+      strokeWidth="3"
+    />
+    <path
+      d="M150 250q50-12 120-4"
+      stroke={C.parch}
+      strokeWidth="3"
+      opacity=".5"
+      fill="none"
+    />
+    <rect
+      x="304"
+      y="40"
+      width="56"
+      height="130"
+      fill={C.steel}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <path d="M312 92h14" stroke={C.gold} strokeWidth="5" />
+    <path
+      d="M312 206h56v20h-56zM368 206l14-22"
+      stroke={C.ink}
+      strokeWidth="3"
+      fill={C.wood2}
+    />
+    <circle cx="324" cy="236" r="9" fill={C.ink} stroke={C.gold} />
+    <rect
+      x="116"
+      y="62"
+      width="28"
+      height="46"
+      rx="5"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <rect x="120" y="68" width="20" height="30" fill="#8aa79a" />
+    {[40, 150, 260, 350].map((x) => (
+      <ellipse
+        key={x}
+        cx={x}
+        cy="170"
+        rx="44"
+        ry="12"
+        fill={C.paper}
+        opacity=".08"
+      />
+    ))}
+  </>
+);
+
+const lift = () => (
+  <>
+    <rect width="400" height="300" fill="#4b4640" />
+    <rect
+      x="92"
+      y="26"
+      width="216"
+      height="244"
+      fill="#6d726f"
+      stroke={C.gold}
+      strokeWidth="6"
+    />
+    <path
+      d="M92 230h216M130 26l0 204M270 26v204"
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    <rect x="152" y="34" width="96" height="26" fill={C.ink} />
+    <text
+      x="200"
+      y="53"
+      textAnchor="middle"
+      fontFamily="monospace"
+      fontSize="18"
+      fill="#ff9d90"
+    >
+      12
+    </text>
+    <Lamp x={200} y={150} />
+    <rect
+      x="180"
+      y="112"
+      width="40"
+      height="76"
+      rx="4"
+      fill={C.parch}
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    {[0, 1, 2, 3].map((i) => (
+      <circle
+        key={i}
+        cx={192 + (i % 2) * 16}
+        cy={128 + Math.floor(i / 2) * 20}
+        r="5"
+        fill={i === 1 ? '#e0a33c' : C.steel}
+      />
+    ))}
+    <path
+      d="M178 250q10-16 22 0t24-6"
+      stroke={C.gold}
+      strokeWidth="4"
+      fill="none"
+    />
+    <rect
+      x="30"
+      y="66"
+      width="48"
+      height="52"
+      fill={C.ink}
+      stroke={C.steel}
+      strokeWidth="3"
+    />
+    <path d="M38 80h32M38 92h22M38 104h28" stroke="#9fd0ae" />
+    <rect
+      x="42"
+      y="206"
+      width="56"
+      height="32"
+      fill={C.forest}
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    <rect
+      x="58"
+      y="212"
+      width="24"
+      height="18"
+      fill="none"
+      stroke={C.parch}
+      strokeDasharray="3 3"
+    />
+    <path d="M308 70h46v42h-46z" fill={C.red} stroke={C.ink} strokeWidth="2" />
+    <path d="M316 82h30M316 94h30" stroke={C.paper} />
+    <rect
+      x="326"
+      y="206"
+      width="28"
+      height="40"
+      rx="8"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <circle cx="340" cy="218" r="6" fill="#5b87a6" />
+    <path d="M114 62h34l-6 22h-22z" fill={C.ink} stroke={C.gold} />
+  </>
+);
+
+const aquarium = () => (
+  <>
+    <rect width="400" height="300" fill="#0f2233" />
+    <rect y="214" width="400" height="86" fill="#1b2c36" />
+    {[96, 296].map((x, n) => (
+      <g key={x}>
+        <rect
+          x={x - 60}
+          y="52"
+          width="136"
+          height="100"
+          fill="#1d5470"
+          stroke={C.steel}
+          strokeWidth="6"
+        />
+        <path d={`M${x - 56} 140q30-20 60 0t68 0v10h-128z`} fill="#b99a6a" />
+        <rect
+          x={x - 62}
+          y="42"
+          width="140"
+          height="10"
+          fill={n ? C.steel : C.gold}
+        />
+      </g>
+    ))}
+    <Lamp x={200} y={160} />
+    <path
+      d="M118 112q22-34 42 0-4 16-10 14 8 18-4 18-8-10-10-2t-12 0q-10 14-14-2-2-10 8-28z"
+      fill="#b8664f"
+      stroke={C.ink}
+      strokeWidth="2"
+    />
+    <circle cx="132" cy="108" r="3" fill={C.paper} />
+    {[316, 334, 348, 326].map((x, i) => (
+      <path
+        key={x}
+        d={`M${x} ${76 + i * 14}q8-8 14 0l-5 3`}
+        stroke="#f0a58c"
+        strokeWidth="3"
+        fill="none"
+      />
+    ))}
+    <rect
+      x="42"
+      y="82"
+      width="26"
+      height="14"
+      rx="3"
+      fill={C.parch}
+      stroke={C.ink}
+    />
+    <rect
+      x="176"
+      y="96"
+      width="48"
+      height="118"
+      fill={C.wood}
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <rect x="186" y="140" width="16" height="22" fill={C.ink} stroke={C.gold} />
+    {Array.from({ length: 8 }, (_, i) => (
+      <circle
+        key={i}
+        cx={104 + i * 28}
+        cy={248 + (i % 2) * 8}
+        r={5 - (i % 3)}
+        fill="#8fc0d2"
+        opacity=".6"
+      />
+    ))}
+    <Paper x={50} y={204} w={40} h={34} tilt={-4} />
+    <path d="M340 246v-18" stroke={C.steel} strokeWidth="4" />
+    <rect
+      x="328"
+      y="206"
+      width="24"
+      height="24"
+      rx="12"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+  </>
+);
+
+const auction = () => (
+  <>
+    <Room wall="#3d2a30" floor="#54402c" line={196} />
+    {[40, 140, 260, 360].map((x) => (
+      <path
+        key={x}
+        d={`M${x} 0V196`}
+        stroke={C.gold}
+        opacity=".18"
+        strokeWidth="8"
+      />
+    ))}
+    <Lamp x={330} y={90} r={80} />
+    <rect
+      x="292"
+      y="56"
+      width="76"
+      height="68"
+      fill="#587589"
+      stroke={C.gold}
+      strokeWidth="6"
+    />
+    <path d="M295 106q20-12 36 0t34 0v15h-70z" fill="#27424f" />
+    <path d="M320 100l8-24 10 24z" fill={C.paper} />
+    <Lamp x={200} y={140} />
+    <path
+      d="M164 152h72v74h-72z"
+      fill={C.wood}
+      stroke={C.gold}
+      strokeWidth="3"
+    />
+    <path d="M178 148h44" stroke={C.paper} strokeWidth="5" />
+    <path d="M196 128l18 12M206 124l12 16" stroke={C.wood2} strokeWidth="6" />
+    <rect
+      x="32"
+      y="74"
+      width="46"
+      height="30"
+      rx="5"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <path d="M40 74q14-16 30 0" stroke={C.parch} strokeWidth="4" fill="none" />
+    <path d="M108 92h46l-6 12h-34z" fill={C.steel} />
+    <Paper x={114} y={66} w={34} h={26} tilt={5} />
+    {[40, 100].map((x) => (
+      <path
+        key={x}
+        d={`M${x} 266v-34h30v34M${x} 248h30`}
+        stroke={C.red}
+        strokeWidth="5"
+        fill="none"
+      />
+    ))}
+    <Paper x={58} y={208} w={26} h={22} tilt={-14} />
+    <rect
+      x="322"
+      y="214"
+      width="38"
+      height="26"
+      rx="4"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <circle cx="332" cy="227" r="5" fill={C.steel} />
+    <circle cx="349" cy="227" r="5" fill={C.steel} />
+    <rect
+      x="176"
+      y="236"
+      width="48"
+      height="22"
+      fill={C.paper}
+      stroke={C.ink}
+    />
+    <path d="M190 247q10-10 20 0" stroke={C.ink} fill="none" />
+  </>
+);
+
+const terrace = () => (
+  <>
+    <rect width="400" height="300" fill="#27304a" />
+    {[0, 134, 268].map((x, i) => (
+      <g key={x}>
+        <rect
+          x={x + 4}
+          y="42"
+          width="126"
+          height="170"
+          fill={['#6b4a42', '#4c5a50', '#6a5a3e'][i]}
+          stroke={C.ink}
+          strokeWidth="3"
+        />
+        <path d={`M${x} 46l67-34 67 34z`} fill={C.night} />
+      </g>
+    ))}
+    <rect y="212" width="400" height="88" fill="#4a4a4e" />
+    <Lamp x={200} y={160} />
+    <rect
+      x="32"
+      y="66"
+      width="48"
+      height="46"
+      fill="#e2b862"
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <rect x="40" y="86" width="32" height="20" fill={C.ink} />
+    <rect
+      x="108"
+      y="58"
+      width="44"
+      height="44"
+      fill="#8793a8"
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <path d="M116 90h28M124 78l12 12" stroke={C.paper} strokeWidth="3" />
+    <rect
+      x="308"
+      y="62"
+      width="48"
+      height="76"
+      fill="#e2b862"
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <path
+      d="M314 96h36M318 96v12M346 96v12M312 108h40"
+      stroke={C.red}
+      strokeWidth="4"
+    />
+    <rect
+      x="174"
+      y="102"
+      width="52"
+      height="108"
+      fill={C.forest}
+      stroke={C.gold}
+      strokeWidth="3"
+    />
+    <circle cx="216" cy="160" r="4" fill={C.gold} />
+    <path d="M168 150h64" stroke="none" />
+    <path d="M176 218h48M178 226h44" stroke={C.parch} opacity=".5" />
+    <ellipse
+      cx="200"
+      cy="248"
+      rx="34"
+      ry="14"
+      fill="#35618a"
+      stroke={C.ink}
+      strokeWidth="3"
+    />
+    <ellipse cx="200" cy="241" rx="24" ry="7" fill="#4a7da6" />
+    <path
+      d="M192 230q-6-10 2-18M208 230q6-10-2-18"
+      stroke={C.paper}
+      opacity=".6"
+      fill="none"
+      strokeWidth="2"
+    />
+    {[40, 54, 68, 82, 96].map((x) => (
+      <path key={x} d={`M${x} 244v-48`} stroke={C.wood2} strokeWidth="7" />
+    ))}
+    <path
+      d="M54 214h34M58 226h26"
+      stroke={C.paper}
+      strokeWidth="2"
+      strokeDasharray="5 3"
+    />
+    <rect
+      x="328"
+      y="212"
+      width="24"
+      height="30"
+      rx="6"
+      fill={C.ink}
+      stroke={C.parch}
+    />
+    <circle cx="340" cy="222" r="5" fill="#5b87a6" />
+  </>
+);
+
 const SCENES: Record<string, () => JSX.Element> = {
   gallery,
   train,
@@ -834,6 +1450,13 @@ const SCENES: Record<string, () => JSX.Element> = {
   clockshop,
   concert,
   postoffice,
+  lighthouse,
+  cafe,
+  greenhouse,
+  lift,
+  aquarium,
+  auction,
+  terrace,
 };
 
 export const Scene = ({ art, title }: { art: string; title?: string }) => {

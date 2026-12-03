@@ -9,10 +9,10 @@ A daily detective game that runs inside a Reddit post (Devvit Web). Something ha
 | | |
 |---|---|
 | Daily mystery | One case per UTC day, posted by the scheduler |
-| Seven authored cases | Each with its own logic, scene art, cast, evidence graph and replay |
+| Fourteen authored cases | Each with its own logic, scene art, cast, evidence graph and replay |
 | Cold case archive | All cases playable from day one (moderators can seal the vault) |
 | 14 quick cases | 30–90 seconds; three featured daily |
-| Weekly mega mystery | A brass token per case builds one overarching answer |
+| Weekly mega mystery | Two weekly arcs: a brass token per case builds one overarching answer |
 | Progression | Seven ranks, nine commendations, a forgiving streak |
 | Community | Theory comment per post, daily evidence drop, honest aggregate stats, moderator-reviewed case ideas |
 
@@ -33,6 +33,8 @@ npm run test:types
 npm run lint
 npm run build
 npm run check            # all of the above
+npm run test:e2e         # real-browser suite: all cases, accessibility, keyboard (needs Google Chrome)
+npm run record:demo      # re-records demo/missing-minute-demo.mp4 (needs Chrome and ffmpeg)
 ```
 
 ## Upload and playtest on Reddit
@@ -51,7 +53,8 @@ Do **not** run `devvit publish` during the hackathon. Full steps, including wher
 src/shared     API contracts (never contain answers)
 src/server     case content, engine, persistence, Reddit integration, routes
 src/client     inline cover (splash) and expanded game (React + SVG + CSS)
-test           vitest suites driving the real HTTP app
+test           vitest suites driving the real HTTP app; test/e2e drives a real browser
+demo           captioned walkthrough video (spoilers for Case #001)
 tools/preview  local browser harness (not shipped)
 docs           architecture, authoring, privacy, deployment, submission
 ```
@@ -59,6 +62,7 @@ docs           architecture, authoring, privacy, deployment, submission
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Accessibility](docs/ACCESSIBILITY.md) and [blind playtest kit](docs/PLAYTEST.md)
 - [Case authoring guide](docs/CASE_AUTHORING.md) and [backlog](docs/CASE_BACKLOG.md)
 - [Privacy and data handling](docs/PRIVACY.md)
 - [Deployment checklist](docs/DEPLOYMENT.md)
@@ -66,6 +70,6 @@ docs           architecture, authoring, privacy, deployment, submission
 
 ## Status
 
-Built, type-checked, linted, tested and played end to end in a local browser harness. **Not yet uploaded to Reddit**; behaviour that only Reddit can confirm is listed in the deployment checklist.
+Built, type-checked, linted and tested; all fourteen cases are played end to end through the interface in a local browser harness. No blind human playtest yet. **Not yet uploaded to Reddit**; behaviour that only Reddit can confirm is listed in the deployment checklist.
 
 Licensed BSD-3-Clause (project scaffold from Reddit's `devvit-template-react`). Fonts: Fraunces, Newsreader, Courier Prime (SIL OFL). All illustrations and stories are original.

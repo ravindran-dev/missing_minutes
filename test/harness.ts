@@ -18,7 +18,13 @@ export const world = (start = '2026-12-03T12:00:00Z') => {
     userComments: [] as { postId: string; text: string }[],
     flair: [] as string[],
   };
+  const gone = new Set<string>();
+  let outage = false;
   const reddit: RedditGateway = {
+    accountExists: async (n) => {
+      if (outage) throw new Error('503');
+      return !gone.has(n);
+    },
     username: async () => user?.replace('t2_', ''),
     snoovatar: async () => undefined,
     isModerator: async (n) => n === 'mod',
@@ -81,6 +87,10 @@ export const world = (start = '2026-12-03T12:00:00Z') => {
   return {
     log,
     store,
+    gone,
+    setOutage(on: boolean) {
+      outage = on;
+    },
     call,
     act,
     as(name: string | undefined) {

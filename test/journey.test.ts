@@ -204,7 +204,7 @@ describe('modes', () => {
   it('opens every case from the vault on day one', async () => {
     const w = world();
     const { data } = await w.call<ArchiveEntry[]>('/api/archive');
-    expect(data).toHaveLength(7);
+    expect(data).toHaveLength(CASES.length);
     expect(data.filter((d) => d.isToday).map((d) => d.card.number)).toEqual([
       1,
     ]);
@@ -229,17 +229,38 @@ describe('modes', () => {
     ).toBe(0);
   });
 
-  it('closes the weekly arc from the archived tokens alone', async () => {
+  it.each([
+    [1, 'harriet'],
+    [2, 'freddie'],
+  ])(
+    'closes weekly arc %i from its archived tokens alone',
+    async (arc, answer) => {
+      const w = world();
+      const before = (await w.call<Weekly>(`/api/weekly?arc=${arc}`)).data;
+      expect(before.fragments).toHaveLength(7);
+      expect(new Set(before.fragments.map((f) => f.numeral)).size).toBe(7);
+      expect(before.epilogue).toBeNull();
+      const solved = (
+        await w.call<{ correct: boolean; weekly: Weekly }>('/api/weekly', {
+          arc,
+          answer,
+        })
+      ).data;
+      expect(solved.correct).toBe(true);
+      expect(solved.weekly.epilogue?.length).toBeGreaterThan(0);
+    }
+  );
+
+  it('runs fourteen different dailies before repeating', async () => {
     const w = world();
-    const before = (await w.call<Weekly>('/api/weekly')).data;
-    expect(before.fragments).toHaveLength(7);
-    expect(before.epilogue).toBeNull();
-    const solved = (
-      await w.call<{ correct: boolean; weekly: Weekly }>('/api/weekly', {
-        answer: 'harriet',
-      })
-    ).data;
-    expect(solved.correct).toBe(true);
-    expect(solved.weekly.epilogue?.length).toBeGreaterThan(0);
+    const seen: string[] = [];
+    for (let day = 0; day < 15; day++) {
+      const { data } = await w.call<Home>('/api/home');
+      seen.push(data.today.card.id);
+      expect(data.today.rerun).toBe(day >= 14);
+      w.advanceDays(1);
+    }
+    expect(new Set(seen.slice(0, 14)).size).toBe(14);
+    expect(seen[14]).toBe(seen[0]);
   });
 });

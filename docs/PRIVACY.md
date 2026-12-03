@@ -19,7 +19,9 @@ Nothing is sent to any third party. The app makes no external HTTP requests.
 
 `onPostDelete` forgets deleted posts. `onCommentDelete` removes deleted comments from the idea queue.
 
-**Gap:** Devvit does not provide this app with an account-deletion trigger in the config schema used here. Moderators can clear all player data with "reset test data"; before a public launch, review current Reddit data rules for per-account deletion obligations.
+## Deleted accounts
+
+Devvit offers no account-deletion trigger, so an hourly job (`account-sweep`) looks up stored usernames, 40 per run. An account Reddit reports as missing on at least three separate days spanning 14 days has all of its data erased. The wait exists because suspended accounts look the same as deleted ones. Failed lookups are ignored. With more than about 13,000 stored players a full cycle exceeds two weeks: raise the batch size before then. Review current Reddit data rules before a public launch, in case a shorter window is required.
 
 ## Participation
 

@@ -40,7 +40,8 @@ export type StoredProfile = {
   restUsed: number | null;
   cases: Record<string, CaseRecord>;
   quick: string[];
-  weekly: boolean;
+  /** Weekly arcs already solved. */
+  weekly: number[];
   achievements: string[];
 };
 
@@ -52,7 +53,7 @@ export const freshProfile = (): StoredProfile => ({
   restUsed: null,
   cases: {},
   quick: [],
-  weekly: false,
+  weekly: [],
   achievements: [],
 });
 

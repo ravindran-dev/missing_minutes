@@ -4,11 +4,15 @@
 
 **The Missing Minute** is a daily detective game played inside a Reddit post. Every case is built around one impossible gap: sixty seconds nobody can account for. Examine an illustrated scene, interview its people, present evidence until a statement cracks, thread contradictions across a detective's wall, put the minute back in order, and commit to a theory. Then watch a lamp walk the scene as the truth replays second by second.
 
-Seven authored mysteries ship with it, from a museum theft to a cake, a robot vacuum and a very innocent dog. Quick cases fill a spare minute; a week-long thread hides a brass token in every file. Nothing requires posting or voting, but the theory thread is there when you want to argue about it.
+Fourteen authored mysteries ship with it, from a museum theft to a cake, a robot vacuum and a very innocent dog. Quick cases fill a spare minute; a week-long thread hides a brass token in every file. Nothing requires posting or voting, but the theory thread is there when you want to argue about it.
 
 This is an original game, not a port.
 
-## Demo video script (about 90 seconds)
+## Demo video
+
+`demo/missing-minute-demo.mp4` (113 s, captioned, no voice-over) was recorded from the **local preview**, so it shows no Reddit frame. Prefer re-shooting on the live post if time allows. It contains the solution to Case #001.
+
+## Voice-over script
 
 | Time | Shot | Voice-over |
 |---|---|---|
@@ -19,7 +23,7 @@ This is an original game, not a port.
 | 0:40 | Timeline reorder, conflict flag | "Rebuild the missing minute. Your own deductions catch your mistakes." |
 | 0:55 | Theory, submit | "Name who, why, and your proof." |
 | 1:05 | Replay | "Then watch what really happened." |
-| 1:20 | Score, desk: cases, weekly, community | "A new file every day. Seven waiting now." |
+| 1:20 | Score, desk: cases, weekly, community | "A new file every day. Fourteen waiting now." |
 
 (Record on Case #001; it contains the solution, so label the video as spoilers.)
 

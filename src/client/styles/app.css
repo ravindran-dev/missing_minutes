@@ -416,6 +416,8 @@ button:disabled {
   font: italic 0.84rem var(--serif);
   text-align: center;
 }
+.room-list h2 { font-size: 1.12rem; margin-top: 1.2em; }
+.room-list h2 { font-size: 1.12rem; margin-top: 1.2em; }
 .room-list ul {
   list-style: none;
   padding: 0;
@@ -1510,6 +1512,8 @@ progress::-moz-progress-bar {
   }
 }
 
+[aria-pressed='true'].btn.ghost { background: var(--forest); color: var(--paper); }
+
 /* phones: keep pop-ups small so they do not bury the work */
 @media (max-width: 520px) { .toast { font-size: 0.88rem; line-height: 1.35; padding: 0.5rem 0.7rem; } }
 
@@ -1523,7 +1527,7 @@ progress::-moz-progress-bar {
   .scene-frame { align-self: start; width: min(62vw, calc((100dvh - 128px) * 4 / 3)); max-width: none; margin: 0; }
   .museum-label { display: none; }
   .room-list { min-height: 0; overflow-y: auto; }
-  .room-list h3 { margin-top: 0; }
+  .room-list h2 { margin-top: 0; }
   .room-list ul { grid-template-columns: 1fr; }
   .replay .scene { max-width: calc((100dvh - 150px) * 4 / 3); margin-inline: auto; }
 }

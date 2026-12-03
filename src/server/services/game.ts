@@ -13,7 +13,7 @@ import type {
 } from '../../shared/api';
 import { CASES, getCase } from '../content/cases';
 import { QUICK, quickForDay } from '../content/quick';
-import { WEEKLY } from '../content/weekly';
+import { ARCS, arcOfCase, WEEKLY_SIZE } from '../content/weekly';
 import { AppError, type Deps } from '../context';
 import {
   applyAction,
@@ -332,6 +332,7 @@ export const eraseUser = async (d: Deps, userId: string) => {
   }
   await d.store.del(keys.profile(userId));
   await d.store.hDel(keys.users, [userId]);
+  await d.store.hDel(keys.sweepMissing, [userId]);
 };
 
 export const eraseMe = async (d: Deps) => {
@@ -414,47 +415,65 @@ export const answerQuick = async (
   });
 };
 
-export const getWeekly = async (d: Deps): Promise<Weekly> => {
+export const getWeekly = async (d: Deps, wanted?: number): Promise<Weekly> => {
   const player = await requirePlayer(d);
   const released = await releaseDates(d);
   const vault = await vaultOpen(d);
   const profile = await loadProfile(d, player.id);
-  const fragments = CASES.filter((c) => vault || released.has(c.id)).map(
-    (c) => ({
-      caseNumber: c.number,
-      caseTitle: c.title,
-      numeral: c.weekly.numeral,
-      text: c.weekly.text,
-    })
+  const current = arcOfCase((await todaysCase(d)).def.number);
+  const open = ARCS.filter(
+    (a) =>
+      vault ||
+      CASES.some((c) => arcOfCase(c.number) === a.arc && released.has(c.id))
   );
+  const arc =
+    open.find((a) => a.arc === wanted) ??
+    open.find((a) => a.arc === current) ??
+    ARCS[0]!;
+  const fragments = CASES.filter(
+    (c) => arcOfCase(c.number) === arc.arc && (vault || released.has(c.id))
+  ).map((c) => ({
+    caseNumber: c.number,
+    caseTitle: c.title,
+    numeral: c.weekly.numeral,
+    text: c.weekly.text,
+  }));
+  const solved = profile.weekly.includes(arc.arc);
   return {
-    title: WEEKLY.title,
-    intro: WEEKLY.intro,
+    arc: arc.arc,
+    arcs: open.map((a) => ({ arc: a.arc, title: a.title })),
+    title: arc.title,
+    intro: arc.intro,
     fragments,
-    totalFragments: CASES.length,
-    question: WEEKLY.question,
-    options: [...WEEKLY.options],
-    solved: profile.weekly,
-    epilogue: profile.weekly ? [...WEEKLY.epilogue] : null,
+    totalFragments: WEEKLY_SIZE,
+    question: arc.question,
+    options: [...arc.options],
+    solved,
+    epilogue: solved ? [...arc.epilogue] : null,
   };
 };
 
-export const answerWeekly = async (d: Deps, answer: string) => {
+export const answerWeekly = async (d: Deps, wanted: number, answer: string) => {
   const player = await requirePlayer(d);
-  const weekly = await getWeekly(d);
-  if (weekly.fragments.length < weekly.totalFragments)
+  const weekly = await getWeekly(d, wanted);
+  const arc = ARCS.find((a) => a.arc === wanted);
+  if (
+    !arc ||
+    weekly.arc !== wanted ||
+    weekly.fragments.length < weekly.totalFragments
+  )
     throw new AppError('Not every token has surfaced yet.', 403, 'unreleased');
-  if (answer !== WEEKLY.answer) return { correct: false, weekly };
+  if (answer !== arc.answer) return { correct: false, weekly };
   await withPlayerLock(d, player.id, async () => {
     const profile = await loadProfile(d, player.id);
-    if (!profile.weekly) {
-      profile.weekly = true;
+    if (!profile.weekly.includes(arc.arc)) {
+      profile.weekly.push(arc.arc);
       profile.xp += 150;
       await d.store.hSet(keys.users, { [player.id]: player.username });
       await saveProfile(d, player.id, profile);
     }
   });
-  return { correct: true, weekly: await getWeekly(d) };
+  return { correct: true, weekly: await getWeekly(d, wanted) };
 };
 
 /** The exact comment a player may choose to post. Theory stays behind Reddit spoiler marks. */

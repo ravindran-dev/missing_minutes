@@ -274,6 +274,8 @@ export type QuickAnswer = {
 };
 
 export type Weekly = {
+  arc: number;
+  arcs: { arc: number; title: string }[];
   title: string;
   intro: string;
   fragments: {

@@ -41,7 +41,8 @@
   "scheduler": {
     "tasks": {
       "daily-release": { "endpoint": "/internal/scheduler/daily-release", "cron": "1 0 * * *" },
-      "evidence-drop": { "endpoint": "/internal/scheduler/evidence-drop", "cron": "0 14 * * *" }
+      "evidence-drop": { "endpoint": "/internal/scheduler/evidence-drop", "cron": "0 14 * * *" },
+      "account-sweep": { "endpoint": "/internal/scheduler/account-sweep", "cron": "17 * * * *" }
     }
   },
   "scripts": { "dev": "vite build --watch", "build": "vite build" }

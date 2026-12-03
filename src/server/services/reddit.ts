@@ -1,6 +1,8 @@
 /** Everything the app asks of Reddit. Implemented by devvitReddit; faked in tests. */
 export type RedditGateway = {
   username(): Promise<string | undefined>;
+  /** False when Reddit says there is no such account. Throws if it cannot say. */
+  accountExists(username: string): Promise<boolean>;
   snoovatar(username: string): Promise<string | undefined>;
   isModerator(username: string): Promise<boolean>;
   createCasePost(opts: {

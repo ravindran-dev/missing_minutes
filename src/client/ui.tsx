@@ -5,7 +5,7 @@ import { Icon } from './art/Icon';
 export const caseNo = (n: number) => `Case #${String(n).padStart(3, '0')}`;
 
 export const Stars = ({ n }: { n: number }) => (
-  <span className="difficulty" aria-label={`Difficulty ${n} of 3`}>
+  <span className="difficulty" role="img" aria-label={`Difficulty ${n} of 3`}>
     {[1, 2, 3].map((i) => (
       <i key={i} data-on={i <= n} />
     ))}

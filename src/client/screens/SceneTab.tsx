@@ -16,6 +16,13 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
       void send({ type: 'inspect', hotspot: id });
   };
 
+  const deeper = async (hotspot: string) => {
+    await send({ type: 'deeper', hotspot });
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>('[data-deeper]')?.focus()
+    );
+  };
+
   return (
     <section className="tab scene-tab" aria-label="Crime scene">
       <div className="scene-frame">
@@ -28,7 +35,7 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
               data-done={h.inspected}
               style={{ left: `${h.x / 4}%`, top: `${h.y / 3}%` }}
               onClick={() => inspect(h.id)}
-              aria-label={`${h.inspected ? 'Examined: ' : 'Examine '}${h.label}`}
+              aria-label={`${i + 1}: ${h.inspected ? 'examined' : 'examine'} ${h.label}`}
             >
               <span>
                 {h.inspected ? <Icon name="check" size={14} /> : i + 1}
@@ -39,7 +46,7 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
         <p className="museum-label">{view.sceneNote}</p>
       </div>
       <div className="room-list">
-        <h3>Search the room</h3>
+        <h2>Search the room</h2>
         <ul>
           {view.hotspots.map((h, i) => (
             <li key={h.id}>
@@ -90,17 +97,17 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
           })}
           {spot.deeper &&
             (spot.deeper.done ? (
-              <p className="typed">{spot.deeper.text}</p>
+              <p className="typed" data-deeper tabIndex={-1}>
+                {spot.deeper.text}
+              </p>
             ) : spot.stuck ? (
               <p className="fine">{spot.stuck}</p>
             ) : (
               !closed && (
                 <button
                   className="btn"
-                  disabled={busy}
-                  onClick={() =>
-                    void send({ type: 'deeper', hotspot: spot.id })
-                  }
+                  aria-busy={busy}
+                  onClick={() => void deeper(spot.id)}
                 >
                   {spot.deeper.prompt}
                 </button>

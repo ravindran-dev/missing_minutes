@@ -123,9 +123,14 @@ export const apiRoutes = (d: Deps) => {
       )
     )
   );
-  api.get('/weekly', async (c) => c.json(await game.getWeekly(d)));
-  api.post('/weekly', async (c) =>
-    c.json(await game.answerWeekly(d, text((await body(c.req)).answer)))
+  api.get('/weekly', async (c) =>
+    c.json(await game.getWeekly(d, Number(c.req.query('arc')) || undefined))
   );
+  api.post('/weekly', async (c) => {
+    const b = await body(c.req);
+    return c.json(
+      await game.answerWeekly(d, Number(b.arc) || 1, text(b.answer))
+    );
+  });
   return api;
 };

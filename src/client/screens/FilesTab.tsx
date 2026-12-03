@@ -126,7 +126,7 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
           <div className="exhibit-icon" data-kind={e.kind}>
             <Icon name={e.kind} size={44} />
           </div>
-          <h4>Observed facts</h4>
+          <h3>Observed facts</h3>
           <p>{e.description}</p>
           <dl>
             <dt>Found</dt>
@@ -169,7 +169,7 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
             </button>
             <button
               className="btn ghost"
-              disabled={busy}
+
               onClick={() =>
                 void send({ type: 'pin', evidence: e.id, pinned: !e.pinned })
               }

@@ -13,7 +13,7 @@ type Line = {
   kind: string;
 };
 
-export const BoardTab = ({ view, send, busy, go }: CaseProps) => {
+export const BoardTab = ({ view, send, go }: CaseProps) => {
   const [first, setFirst] = useState<string | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const wall = useRef<HTMLDivElement>(null);
@@ -105,7 +105,7 @@ export const BoardTab = ({ view, send, busy, go }: CaseProps) => {
                 }}
                 className="polaroid"
                 aria-pressed={first === e.id}
-                disabled={busy || !!view.result}
+                disabled={!!view.result}
                 draggable={!view.result}
                 onDragStart={(ev) =>
                   ev.dataTransfer.setData('text/plain', e.id)

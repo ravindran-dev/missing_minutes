@@ -9,6 +9,8 @@ export const keys = {
   posts: 'mm:posts', // hash postId -> caseId
   ideasThread: 'mm:ideas:thread',
   ideas: 'mm:ideas:queue', // hash commentId -> status
+  sweepCursor: 'mm:sweep:cursor',
+  sweepMissing: 'mm:sweep:missing', // hash userId -> JSON
   users: 'mm:users', // hash userId -> username (index for erase and reset)
   profile: (user: string) => `mm:u:${user}:profile`,
   progress: (user: string, caseId: string) => `mm:u:${user}:case:${caseId}`,

@@ -43,6 +43,7 @@ Reddit post ──► splash.html (cover) ──requestExpandedMode──► gam
 | `mm:release:{date}` | string | case and post for that UTC day |
 | `mm:lock:*`, `mm:rate:*` | string | expiring locks and counters |
 | `mm:posts` | hash | post id → case id |
+| `mm:sweep:cursor`, `mm:sweep:missing` | string, hash | deleted-account checks |
 | `mm:users` | hash | user id → username (leaderboard, erase, reset) |
 | `mm:u:{user}:profile`, `mm:u:{user}:case:{case}` | string | JSON |
 | `mm:case:{case}:starters\|tallies` | hash | per-player first result |
@@ -53,7 +54,7 @@ Reddit post ──► splash.html (cover) ──requestExpandedMode──► gam
 
 ## Scheduling
 
-`daily-release` (00:01 UTC) and `evidence-drop` (14:00 UTC) are idempotent. The day's case is `(days since season start) mod (available cases)`; after seven days the rotation repeats and is labelled "from the vault". Add cases to extend it.
+`daily-release` (00:01 UTC) and `evidence-drop` (14:00 UTC) are idempotent. `account-sweep` (hourly) forgets deleted accounts. The day's case is `(days since season start) mod (available cases)`; after fourteen days the rotation repeats and is labelled "from the vault". Add cases to extend it.
 
 ## Known limits
 

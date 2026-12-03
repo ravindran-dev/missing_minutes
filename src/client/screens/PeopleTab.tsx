@@ -8,6 +8,14 @@ export const PeopleTab = ({ view, send, busy }: CaseProps) => {
   const [presenting, setPresenting] = useState(false);
   const s = view.suspects.find((x) => x.id === who) ?? view.suspects[0]!;
   const closed = !!view.result;
+  // The question's button disappears once asked, so move focus to the reply.
+  const ask = async (question: string) => {
+    const key = `${s.id}.${question}`;
+    await send({ type: 'ask', suspect: s.id, question });
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>(`[data-answer="${key}"]`)?.focus()
+    );
+  };
   const title = (id: string) =>
     view.evidence.find((e) => e.id === id)?.title ?? 'an item';
 
@@ -47,7 +55,7 @@ export const PeopleTab = ({ view, send, busy }: CaseProps) => {
           {s.questions
             .filter((q) => q.answer)
             .map((q) => (
-              <li key={q.id}>
+              <li key={q.id} data-answer={`${s.id}.${q.id}`} tabIndex={-1}>
                 <p className="ask">{q.text}</p>
                 <p className="say">{q.answer}</p>
               </li>
@@ -70,10 +78,8 @@ export const PeopleTab = ({ view, send, busy }: CaseProps) => {
                 <button
                   key={q.id}
                   className="question"
-                  disabled={busy}
-                  onClick={() =>
-                    void send({ type: 'ask', suspect: s.id, question: q.id })
-                  }
+                  aria-busy={busy}
+                  onClick={() => void ask(q.id)}
                 >
                   {q.text}
                   {q.isNew && <em className="tag new">New</em>}

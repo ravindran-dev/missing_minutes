@@ -14,6 +14,7 @@ import {
   seasonStart,
   vaultOpen,
 } from '../services/season';
+import { sweepDeletedAccounts } from '../services/retention';
 import { keys } from '../store/keys';
 
 const requireModerator = async (d: Deps) => {
@@ -330,6 +331,11 @@ export const internalRoutes = (d: Deps) => {
     const { commentId } = await c.req.json<{ commentId?: string }>();
     if (commentId) await d.store.hDel(keys.ideas, [commentId]);
     return c.json({ status: 'success' });
+  });
+
+  app.post('/scheduler/account-sweep', async (c) => {
+    await sweepDeletedAccounts(d);
+    return c.json({ status: 'ok' });
   });
 
   app.post('/scheduler/daily-release', async (c) => {
