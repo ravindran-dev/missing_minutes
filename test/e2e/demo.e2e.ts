@@ -9,10 +9,17 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { chromium, type Locator, type Page } from 'playwright';
+import { type Locator, type Page } from 'playwright';
 import { describe, expect, it } from 'vitest';
 import { CASES } from '../../src/server/content/cases';
-import { closeSheet, exactly, move, startPreview, tab } from './driver';
+import {
+  closeSheet,
+  exactly,
+  launchBrowser,
+  move,
+  startPreview,
+  tab,
+} from './driver';
 
 const def = CASES[0]!;
 const title = (id: string) => def.evidence.find((e) => e.id === id)!.title;
@@ -34,7 +41,7 @@ describe.runIf(process.env.RECORD_DEMO)('demo video', () => {
     async () => {
       const work = mkdtempSync(path.join(tmpdir(), 'mm-demo-'));
       const preview = await startPreview(5196);
-      const browser = await chromium.launch({ channel: 'chrome' });
+      const browser = await launchBrowser();
       const context = await browser.newContext({
         viewport: { width: 360, height: 640 },
         deviceScaleFactor: 2,
@@ -109,7 +116,17 @@ describe.runIf(process.env.RECORD_DEMO)('demo video', () => {
           content: '.toast{pointer-events:none!important}',
         });
         say('One button, and you are in the room.');
-        await hold(3000);
+        await hold(2000);
+        // The first-run guide appears once: walk through it.
+        await page.locator('dialog[aria-label="How to play"]').waitFor();
+        say('Three quick steps, then you are on your own.');
+        await hold(2500);
+        await page.getByRole('button', { name: 'Next' }).click();
+        await hold(2200);
+        await page.getByRole('button', { name: 'Next' }).click();
+        await hold(2500);
+        await page.getByRole('button', { name: 'Start investigating' }).click();
+        await hold(1200);
         say('That is no blown fuse. It is a timer.');
         await move(page, () => page.locator('.spot').nth(1).click());
         await hold(4200);
@@ -203,6 +220,7 @@ describe.runIf(process.env.RECORD_DEMO)('demo video', () => {
         }
         await page.locator('.replay .row .btn:not(.ghost)').click();
         await hold(def.events.length * 3400);
+        await page.locator('.fold > summary').first().click();
         await page.locator('.marks').scrollIntoViewIfNeeded();
         say('Every point explained.');
         await hold(3500);
@@ -216,6 +234,10 @@ describe.runIf(process.env.RECORD_DEMO)('demo video', () => {
         say('The Missing Minute.\\NEvery minute has a story.');
         await page.locator('.desk-nav button', { hasText: 'Profile' }).click();
         await hold(4000);
+        await closeSheet(page);
+        await page.locator('main.body').evaluate((el) => el.scrollTo(0, 0));
+        say('One result card. One next step.');
+        await hold(5000);
         const end = now();
         await cdp.send('Page.stopScreencast');
 

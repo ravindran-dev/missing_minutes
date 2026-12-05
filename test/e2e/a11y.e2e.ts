@@ -1,9 +1,10 @@
-import { chromium, type Browser, type Locator, type Page } from 'playwright';
+import { type Browser, type Locator, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CASES } from '../../src/server/content/cases';
 import {
   audit,
   closeSheet,
+  launchBrowser,
   move,
   openCase,
   solve,
@@ -15,7 +16,7 @@ import {
 const first = CASES[0]!;
 let browser: Browser;
 beforeAll(async () => {
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await launchBrowser();
 });
 afterAll(() => browser.close());
 
@@ -59,6 +60,25 @@ describe('axe audit (WCAG 2.1 A and AA, plus best practices)', () => {
         await check(`desk-${p}`);
       }
       expect(report(found)).toEqual([]);
+    }));
+
+  it('the first-run how-to sheet', () =>
+    withPage(async (page, url) => {
+      await page.goto(`${url}/game.html`);
+      const sheet = page.locator('dialog[open][aria-label="How to play"]');
+      await sheet.waitFor();
+      expect(await sheet.locator('.howto-count').innerText()).toBe('1 of 3');
+      expect(report(await audit(page, 'how-to'))).toEqual([]);
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({ state: 'detached' });
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.tagName))
+        .toBe('MAIN');
+      await page.locator('[aria-label="Hints"]').click();
+      await page.locator('dialog[open]').waitFor();
+      await page.reload();
+      await page.locator('.spot').first().waitFor();
+      expect(await page.locator('[aria-label="How to play"]').count()).toBe(0);
     }));
 
   it('the scene of every case', () =>

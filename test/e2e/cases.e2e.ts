@@ -1,11 +1,11 @@
-import { chromium, type Browser } from 'playwright';
+import { type Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CASES } from '../../src/server/content/cases';
-import { openCase, solve, startPreview } from './driver';
+import { launchBrowser, openCase, solve, startPreview } from './driver';
 
 let browser: Browser;
 beforeAll(async () => {
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await launchBrowser();
 });
 afterAll(() => browser.close());
 

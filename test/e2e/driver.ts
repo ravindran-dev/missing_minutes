@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import type { Locator, Page } from 'playwright';
+import { chromium, type Browser, type Locator, type Page } from 'playwright';
 import { createServer } from 'vite';
 import type { CaseDef } from '../../src/server/engine/schema';
 
@@ -10,6 +10,16 @@ const axeSource = readFileSync(
   createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
   'utf8'
 );
+
+/** Launch Chromium. E2E_CHANNEL picks the channel ('bundled' = Playwright's own build); default is Chrome. */
+export const launchBrowser = (
+  options: Parameters<typeof chromium.launch>[0] = {}
+): Promise<Browser> => {
+  const channel = process.env.E2E_CHANNEL ?? 'chrome';
+  return chromium.launch(
+    channel === 'bundled' ? options : { ...options, channel }
+  );
+};
 
 /** A fresh preview server: new in-memory data every time. */
 export const startPreview = async (port = 5197) => {
@@ -92,6 +102,7 @@ export const closeSheet = (page: Page) =>
   page.locator('dialog[open] [aria-label="Close"]').click();
 
 export const openCase = async (page: Page, url: string, def: CaseDef) => {
+  await page.addInitScript(() => localStorage.setItem('mm-howto', 'seen'));
   await page.goto(`${url}/game.html`);
   await page.addStyleTag({ content: '.toast{pointer-events:none!important}' });
   await page.locator('.spot').first().waitFor();
