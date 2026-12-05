@@ -99,6 +99,10 @@ export const apiRoutes = (d: Deps) => {
     await game.postVerdict(d, c.req.param('id'));
     return c.json({ ok: true });
   });
+  api.post('/subscribe', async (c) => {
+    await game.subscribe(d);
+    return c.json({ ok: true });
+  });
   api.get('/archive', async (c) => c.json(await game.getArchive(d)));
   api.get('/profile', async (c) => c.json(await game.getProfile(d)));
   api.post('/profile/erase', async (c) => {

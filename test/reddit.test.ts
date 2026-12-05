@@ -125,3 +125,21 @@ describe('Reddit participation rules', () => {
     expect(await w.store.hGetAll('mm:ideas:queue')).toEqual({});
   });
 });
+
+describe('joining the subreddit', () => {
+  it('subscribes only when a signed-in player presses the button', async () => {
+    const w = world();
+    const home = await w.call<Home>('/api/home');
+    expect(home.data.subreddit).toBe('TheMissingMinute');
+    expect(w.log.subscribed).toBe(0);
+    expect((await w.call('/api/subscribe', {})).status).toBe(200);
+    expect(w.log.subscribed).toBe(1);
+  });
+
+  it('refuses anonymous visitors', async () => {
+    const w = world();
+    w.as(undefined);
+    expect((await w.call('/api/subscribe', {})).status).toBe(401);
+    expect(w.log.subscribed).toBe(0);
+  });
+});

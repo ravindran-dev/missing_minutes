@@ -253,7 +253,14 @@ export const getHome = async (d: Deps): Promise<Home> => {
       : 0,
     detectives: await detectiveCount(d, postDef.id),
     permalink: req.postId ? d.reddit.postUrl(req.postId) : null,
+    subreddit: req.subredditName ?? null,
   };
+};
+
+/** Joins the current subreddit. Called only when the player presses the button. */
+export const subscribe = async (d: Deps): Promise<void> => {
+  await requirePlayer(d);
+  await d.reddit.subscribe();
 };
 
 export const getArchive = async (d: Deps): Promise<ArchiveEntry[]> => {

@@ -16,6 +16,7 @@ const reddit: RedditGateway = {
   setUserFlair: async () => {},
   commentBody: async () => 'preview idea',
   postUrl: () => 'https://www.reddit.com/',
+  subscribe: async () => {},
 };
 
 export const app = createApp({

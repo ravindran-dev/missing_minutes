@@ -53,6 +53,7 @@ export const devvitReddit: RedditGateway = {
   async commentBody(commentId) {
     return (await reddit.getCommentById(commentId as T1)).body;
   },
+  subscribe: () => reddit.subscribeToCurrentSubreddit(),
   postUrl: (postId) =>
     `https://www.reddit.com/r/${context.subredditName}/comments/${postId.replace(/^t3_/, '')}`,
 };

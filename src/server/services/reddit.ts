@@ -20,4 +20,6 @@ export type RedditGateway = {
   setUserFlair(username: string, text: string): Promise<void>;
   commentBody(commentId: string): Promise<string | undefined>;
   postUrl(postId: string): string;
+  /** Subscribes the current user to the current subreddit. Only on their press. */
+  subscribe(): Promise<void>;
 };

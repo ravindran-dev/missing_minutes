@@ -17,6 +17,7 @@ export const world = (start = '2026-12-03T12:00:00Z') => {
     appComments: [] as string[],
     userComments: [] as { postId: string; text: string }[],
     flair: [] as string[],
+    subscribed: 0,
   };
   const gone = new Set<string>();
   let outage = false;
@@ -49,6 +50,9 @@ export const world = (start = '2026-12-03T12:00:00Z') => {
     },
     commentBody: async () => 'A lighthouse keeper whose lamp skips a beat.',
     postUrl: (id) => `https://reddit.test/${id}`,
+    async subscribe() {
+      log.subscribed += 1;
+    },
   };
   const store = memoryStore(() => clock);
   const app = createApp({

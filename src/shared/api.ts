@@ -254,6 +254,8 @@ export type Home = {
   solved: number;
   detectives: number;
   permalink: string | null;
+  /** Subreddit this post lives in, when Reddit says. */
+  subreddit: string | null;
 };
 
 export type QuickCase = {
