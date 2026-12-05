@@ -1,5 +1,5 @@
 // Bundled, openly licensed (OFL) faces: no external font requests.
-import '@fontsource-variable/fraunces';
+// IBM Plex Sans (variable, latin + latin-ext) is declared in styles/app.css.
 import '@fontsource-variable/newsreader';
-import '@fontsource/courier-prime';
-import '@fontsource/courier-prime/700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';

@@ -62,7 +62,6 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
           <button className="link" onClick={() => go('scene')}>
             Search the scene
           </button>
-          .
         </Empty>
       ) : (
         <div className="grid">

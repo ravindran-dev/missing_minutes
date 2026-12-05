@@ -72,4 +72,4 @@ docs           architecture, authoring, privacy, deployment, submission
 
 Built, type-checked, linted and tested; all fourteen cases are played end to end through the interface in a local browser harness. No blind human playtest yet. **Not yet uploaded to Reddit**; behaviour that only Reddit can confirm is listed in the deployment checklist.
 
-Licensed BSD-3-Clause (project scaffold from Reddit's `devvit-template-react`). Fonts: Fraunces, Newsreader, Courier Prime (SIL OFL). All illustrations and stories are original.
+Licensed BSD-3-Clause (project scaffold from Reddit's `devvit-template-react`). Fonts: IBM Plex Sans, IBM Plex Mono, Newsreader (SIL OFL). All illustrations and stories are original.

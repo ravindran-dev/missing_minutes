@@ -37,8 +37,8 @@ describe('every case through the real interface on a phone', () => {
         // Step through the whole reconstruction.
         const next = page.getByRole('button', { name: 'Next', exact: true });
         while (await next.isEnabled()) await next.click();
-        expect(await page.locator('.replay .kicker').innerText()).toContain(
-          `${def.events.length} OF ${def.events.length}`
+        expect(await page.locator('.replay .kicker').innerText()).toMatch(
+          new RegExp(`${def.events.length} of ${def.events.length}`, 'i')
         );
         expect(errors).toEqual([]);
         expect(overflow).toEqual([]);

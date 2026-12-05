@@ -60,8 +60,10 @@ const Splash = () => {
         </p>
         <h1>The Missing Minute</h1>
         <div className="cover-photo">
-          <Scene art={card?.art ?? 'gallery'} />
-          <span className="timecode mono">{card?.clock ?? '--:--'}</span>
+          <div className="cover-frame">
+            <Scene art={card?.art ?? 'gallery'} />
+            <span className="timecode mono">{card?.clock ?? '--:--'}</span>
+          </div>
         </div>
         <h2>{card?.title ?? (failed ? 'The file is stuck' : 'Unsealing…')}</h2>
         <p className="teaser">

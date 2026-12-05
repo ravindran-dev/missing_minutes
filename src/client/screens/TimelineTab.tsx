@@ -48,7 +48,6 @@ export const TimelineTab = ({ view, send, go }: CaseProps) => {
           <button className="link" onClick={() => go('scene')}>
             Search the scene
           </button>
-          .
         </Empty>
       ) : (
         <>

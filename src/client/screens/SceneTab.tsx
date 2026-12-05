@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../art/Icon';
 import { Scene } from '../art/Scene';
-import { Sheet } from '../ui';
+import { exhibit, Sheet } from '../ui';
 import type { CaseProps } from './types';
 
 export const SceneTab = ({ view, send, busy }: CaseProps) => {
@@ -63,7 +63,7 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
         <details>
           <summary>The briefing</summary>
           <p>{view.synopsis}</p>
-          <p className="fine">A work of fiction.</p>
+          <p className="fine">A work of fiction</p>
         </details>
       </div>
       {spot && (
@@ -87,7 +87,10 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
             const e = view.evidence.find((x) => x.id === id);
             return e ? (
               <article key={id} className="filed">
-                <p className="kicker">Filed as evidence</p>
+                <p className="kicker filed-meta">
+                  <Icon name={e.kind} size={16} />
+                  {exhibit(e)} · Filed as evidence
+                </p>
                 <strong>{e.title}</strong>
                 <p>{e.description}</p>
               </article>

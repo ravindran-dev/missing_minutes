@@ -106,11 +106,22 @@ export const CaseClosed = ({
           {caseNo(view.card.number)} · {view.card.title}
         </p>
         <p className="stamp" ref={stamp} tabIndex={-1} data-verdict={r.verdict}>
+          <span className="stamp-mark" aria-hidden="true">
+            {{ solved: '✓', partial: '◐', unsolved: '✕' }[r.verdict]}
+          </span>
           {r.verdict === 'solved'
             ? 'Case closed'
             : r.verdict === 'partial'
               ? 'Half solved'
               : 'Unsolved'}
+        </p>
+        <p className="verdict-time">
+          <span className="time-figure">00:60</span>{' '}
+          {r.verdict === 'solved'
+            ? 'accounted for'
+            : r.verdict === 'partial'
+              ? 'partly accounted for'
+              : 'still missing'}
         </p>
         <p className="score">
           <b>{r.total}</b> / 1000
@@ -172,7 +183,10 @@ export const CaseClosed = ({
       <div className="next">
         <p className="kicker">Next case</p>
         <Countdown at={nextReleaseAt} />
-        <button className="btn wide" onClick={() => openDesk('archive')}>
+        <button
+          className="btn wide ghost"
+          onClick={() => openDesk('archive')}
+        >
           Open another cold case
         </button>
       </div>
@@ -238,7 +252,7 @@ export const CaseClosed = ({
             </p>
             <ul className="bars">
               {c.theories.map((t) => (
-                <li key={t.text}>
+                <li key={t.text} data-correct={t.correct || undefined}>
                   <span>
                     {t.correct ? '✓ ' : ''}
                     {t.text}

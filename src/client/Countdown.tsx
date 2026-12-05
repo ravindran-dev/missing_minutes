@@ -15,9 +15,17 @@ export const Countdown = ({ at }: { at: number }) => {
   });
   return (
     <p className="countdown">
-      {left
-        ? `New file in ${h}h ${m}m, at ${local} your time.`
-        : 'A new file has arrived. Reopen the post.'}
+      {left ? (
+        <>
+          New file in{' '}
+          <span className="time-figure">
+            {h}h {m}m
+          </span>
+          , at <span className="time-figure">{local}</span> your time
+        </>
+      ) : (
+        'A new file has arrived. Reopen the post'
+      )}
     </p>
   );
 };

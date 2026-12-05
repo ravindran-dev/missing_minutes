@@ -211,7 +211,7 @@ const App = () => {
     return (
       <main className="gate">
         <p className="kicker">The Missing Minute</p>
-        <h1>{fatal ? 'The file would not open.' : 'Unsealing the file…'}</h1>
+        <h1>{fatal ? 'The file would not open' : 'Unsealing the file…'}</h1>
         {fatal && (
           <>
             <p>{fatal.text}</p>
@@ -255,7 +255,7 @@ const App = () => {
             {caseNo(view.card.number)} ·{' '}
             {view.mode === 'daily' ? 'Today' : 'Cold case'}
           </p>
-          <h1>{view.card.title}</h1>
+          <h1 title={view.card.title}>{view.card.title}</h1>
         </div>
         <span
           className="clock mono"
@@ -278,7 +278,8 @@ const App = () => {
           aria-label={`Lead: ${lead.text}`}
           onClick={() => setTab(lead.tab)}
         >
-          <b>Lead</b> {lead.text}
+          <Icon name="lamp" size={16} />
+          <span>{lead.text}</span>
         </button>
       )}
       <main className="body" ref={body} tabIndex={-1} data-busy={pending > 0}>

@@ -74,7 +74,6 @@ export const BoardTab = ({ view, send, go }: CaseProps) => {
           <button className="link" onClick={() => go('scene')}>
             Find more
           </button>
-          .
         </Empty>
       ) : (
         <>
