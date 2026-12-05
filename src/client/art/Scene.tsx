@@ -1459,12 +1459,32 @@ const SCENES: Record<string, () => JSX.Element> = {
   terrace,
 };
 
-export const Scene = ({ art, title }: { art: string; title?: string }) => {
+const W = 400;
+const H = 300;
+
+/** A square window of the scene centred on (x, y), kept inside the art. */
+const focusBox = ({ x, y, zoom }: { x: number; y: number; zoom: number }) => {
+  const size = H / zoom;
+  const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max);
+  const left = clamp(x - size / 2, W - size);
+  const top = clamp(y - size / 2, H - size);
+  return `${left} ${top} ${size} ${size}`;
+};
+
+export const Scene = ({
+  art,
+  title,
+  focus,
+}: {
+  art: string;
+  title?: string;
+  focus?: { x: number; y: number; zoom: number };
+}) => {
   const Draw = SCENES[art] ?? gallery;
   return (
     <svg
       className="scene-art"
-      viewBox="0 0 400 300"
+      viewBox={focus ? focusBox(focus) : `0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid slice"
       {...(title
         ? { role: 'img', 'aria-label': title }

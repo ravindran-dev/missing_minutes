@@ -73,13 +73,11 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
           onClose={() => setOpen(null)}
         >
           <div className="magnifier" aria-hidden="true">
-            <div
-              style={{
-                transform: `scale(2.600)`,
-                transformOrigin: `${spot.x / 4}% ${spot.y / 3}%`,
-              }}
-            >
-              <Scene art={view.card.art} />
+            <div>
+              <Scene
+                art={view.card.art}
+                focus={{ x: spot.x, y: spot.y, zoom: 2.6 }}
+              />
             </div>
           </div>
           <p className="typed">
