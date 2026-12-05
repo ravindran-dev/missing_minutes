@@ -13,6 +13,7 @@ Nothing is sent to any third party. The app makes no external HTTP requests.
 ## Your controls
 
 - **Profile → Erase my data** removes your profile, progress, notes, leaderboard entry and contribution to statistics.
+- "Join" subscribes you to the subreddit only when you press it, and stores nothing.
 - Comments are posted only when you press confirm on a preview of the exact text. Flair changes only when you ask.
 
 ## Deletions

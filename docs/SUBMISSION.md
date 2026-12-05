@@ -10,7 +10,7 @@ This is an original game, not a port.
 
 ## Demo video
 
-`demo/missing-minute-demo.mp4` (113 s, captioned, no voice-over) was recorded from the **local preview**, so it shows no Reddit frame. Prefer re-shooting on the live post if time allows. It contains the solution to Case #001.
+`demo/missing-minute-demo.mp4` (125 s, captioned, no voice-over) was recorded from the **local preview**, so it shows no Reddit frame. Prefer re-shooting on the live post if time allows. It contains the solution to Case #001.
 
 ## Voice-over script
 
@@ -31,14 +31,14 @@ This is an original game, not a port.
 
 | Criterion | Where to see it |
 |---|---|
-| Intuitive onboarding | One button; numbered markers; one contextual "Lead" at a time; no tutorial screens |
+| Intuitive onboarding | One button; a three-step "How to play" sheet on first run (skippable, reopenable); numbered markers; one contextual one-line "Lead" at a time |
 | Visual craft | Case-file identity, original SVG scenes and portraits, bundled editorial type, non-colour cues |
 | Calibrated daily content | Three difficulty levels; validator proves each case reachable with a single timeline order; three hints |
 | Focused gameplay | Cover shows only essentials; five tools and a theory tab; extras behind the desk |
-| Clear end state | One verdict screen: score, replay, truth, stats, next release, optional discussion |
-| Reddit-native | Daily posts, spoiler-safe theory comment, evidence drops, share sheet, optional comment and flair, snoovatar, community figures |
+| Clear end state | One result card: stamp, score, ending, streak and "to sharpen" tip, then a single next step (comment, share, join) and the next-case countdown; replay, marks and stats follow |
+| Reddit-native | Daily posts, spoiler-safe theory comment, evidence drops, a verdict comment posted only after a confirmed preview, a "Join r/…" button that subscribes only on press, a spoiler-free share (squares and score, no case words), streak, optional flair, snoovatar, community figures |
 | Compliance | No reward for any Reddit action; explicit confirmation before anything posts as a user |
-| Accessibility | Named list for every hotspot, tap and keyboard alternatives to drag, native dialogs, reduced motion, sound off by default |
+| Accessibility | Named list for every hotspot, tap and keyboard alternatives to drag, native dialogs with focus return, inline puzzle feedback, result marks by symbol and colour, reduced motion, sound off by default (see ACCESSIBILITY.md) |
 
 ## Before submitting
 

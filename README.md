@@ -33,7 +33,7 @@ npm run test:types
 npm run lint
 npm run build
 npm run check            # all of the above
-npm run test:e2e         # real-browser suite: all cases, accessibility, keyboard (needs Google Chrome)
+npm run test:e2e         # real-browser suite: all cases, accessibility, keyboard (needs Google Chrome; or set E2E_CHANNEL=bundled with PLAYWRIGHT_BROWSERS_PATH to use Playwright's headless shell instead)
 npm run record:demo      # re-records demo/missing-minute-demo.mp4 (needs Chrome and ffmpeg)
 ```
 

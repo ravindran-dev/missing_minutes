@@ -27,6 +27,7 @@ Nothing has been uploaded yet: the CLI on the build machine was not logged in.
 - [ ] Scheduler fires at 00:01 and 14:00 UTC, and `account-sweep` hourly without errors (`npx devvit logs <sub>`)
 - [ ] "Post my verdict as a comment" works from a second account. Posting as the user may be restricted for unapproved apps; if it fails the player sees a message and nothing else is affected. Confirm against the current userActions documentation, and remove the button if it cannot work for judges
 - [ ] "Wear my rank as flair" works (user flair must be enabled in the subreddit)
+- [ ] "Join r/..." on the verdict card subscribes the signed-in user (`reddit.subscribeToCurrentSubreddit`, runs as the user) and then shows "Joined"; on failure the button disappears and nothing else is affected
 - [ ] Share sheet opens; snoovatar shows on Profile
 - [ ] Re-read the current Devvit Rules
 
