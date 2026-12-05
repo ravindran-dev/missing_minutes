@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from '../art/Icon';
 import { Scene } from '../art/Scene';
+import { useTorch } from '../torch';
 import { exhibit, Sheet } from '../ui';
 import type { CaseProps } from './types';
 
@@ -8,6 +9,25 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
   const [open, setOpen] = useState<string | null>(null);
   const spot = view.hotspots.find((h) => h.id === open);
   const closed = !!view.result;
+  const frame = useRef<HTMLDivElement>(null);
+  const first = view.hotspots[0];
+  const torch = useTorch(frame, {
+    rest: first ? [first.x / 400, first.y / 300] : [0.5, 0.5],
+    radius: 0.3,
+  });
+  const light = (x: number, y: number) => torch.current.moveTo(x / 400, y / 300);
+  // The room remembers what you have looked at: a small permanent lit circle.
+  const memory = useMemo(
+    () =>
+      view.hotspots
+        .filter((h) => h.inspected)
+        .map(
+          (h) =>
+            `radial-gradient(circle at ${h.x / 4}% ${h.y / 3}%, transparent 0, transparent 12px, #000 44px)`
+        )
+        .join(','),
+    [view.hotspots]
+  );
 
   const inspect = (id: string) => {
     setOpen(id);
@@ -26,8 +46,13 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
   return (
     <section className="tab scene-tab" aria-label="Crime scene">
       <div className="scene-frame">
-        <div className="scene">
+        <div className="scene" ref={frame}>
           <Scene art={view.card.art} title={view.sceneNote} />
+          <div
+            className="dark"
+            aria-hidden="true"
+            style={memory ? ({ '--mem': memory } as CSSProperties) : undefined}
+          />
           {view.hotspots.map((h, i) => (
             <button
               key={h.id}
@@ -35,6 +60,7 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
               data-done={h.inspected}
               style={{ left: `${h.x / 4}%`, top: `${h.y / 3}%` }}
               onClick={() => inspect(h.id)}
+              onFocus={() => light(h.x, h.y)}
               aria-label={`${i + 1}: ${h.inspected ? 'examined' : 'examine'} ${h.label}`}
             >
               <span>
@@ -50,7 +76,11 @@ export const SceneTab = ({ view, send, busy }: CaseProps) => {
         <ul>
           {view.hotspots.map((h, i) => (
             <li key={h.id}>
-              <button data-done={h.inspected} onClick={() => inspect(h.id)}>
+              <button
+                data-done={h.inspected}
+                onClick={() => inspect(h.id)}
+                onFocus={() => light(h.x, h.y)}
+              >
                 <b>{i + 1}</b>
                 <span>{h.label}</span>
                 {h.deeper && !h.deeper.done && !h.stuck && (
