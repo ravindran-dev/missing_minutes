@@ -27,7 +27,17 @@ export const Sheet = ({
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
+    const from = document.activeElement;
     if (d && !d.open) d.showModal();
+    // Hand focus back to whatever opened the sheet.
+    return () => {
+      if (
+        from instanceof HTMLElement &&
+        from.isConnected &&
+        from !== document.body
+      )
+        from.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog
@@ -64,15 +74,18 @@ export const EvidenceCard = ({
   onClick,
   selected,
   hint,
+  showNew = false,
 }: {
   e: EvidenceView;
   onClick: () => void;
   selected?: boolean;
   hint?: string;
+  showNew?: boolean;
 }) => (
   <button
     className="card"
     data-kind={e.kind}
+    data-filed={showNew || undefined}
     aria-pressed={selected}
     onClick={onClick}
   >
@@ -83,7 +96,7 @@ export const EvidenceCard = ({
     <strong>{e.title}</strong>
     {hint && <span className="card-hint">{hint}</span>}
     <span className="card-tags">
-      {e.isNew && <em className="tag new">New</em>}
+      {showNew && <em className="tag new">New</em>}
       {e.pinned && <em className="tag">Pinned</em>}
       {e.bonus && <em className="tag bonus">Bonus</em>}
     </span>

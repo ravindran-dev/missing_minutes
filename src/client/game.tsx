@@ -10,6 +10,7 @@ import { Icon, type IconName } from './art/Icon';
 import { BoardTab } from './screens/BoardTab';
 import { CaseClosed } from './screens/CaseClosed';
 import { Desk, type DeskPage } from './screens/Desk';
+import { HowTo } from './screens/HowTo';
 import { FilesTab } from './screens/FilesTab';
 import { PeopleTab } from './screens/PeopleTab';
 import { SceneTab } from './screens/SceneTab';
@@ -64,6 +65,13 @@ const App = () => {
   const [tab, setTab] = useState<Tab>('scene');
   const [desk, setDesk] = useState<DeskPage | null>(null);
   const [hints, setHints] = useState(false);
+  const [howTo, setHowTo] = useState(() => {
+    try {
+      return localStorage.getItem('mm-howto') !== 'seen';
+    } catch {
+      return false;
+    }
+  });
   const [toast, setToast] = useState<{
     text: string;
     tone: string;
@@ -77,7 +85,24 @@ const App = () => {
   const body = useRef<HTMLElement>(null);
 
   const notify = useCallback(
-    (text: string, tone = 'info') => setToast({ text, tone, n: Date.now() }),
+    (text: string, tone = 'info') =>
+      setToast((prev) => {
+        const n = Date.now();
+        const tag = 'Filed: ';
+        // One toast at a time: fold consecutive "Filed:" notes into one list.
+        if (
+          prev &&
+          prev.tone === tone &&
+          prev.text.includes(tag) &&
+          text.includes(tag)
+        )
+          return {
+            text: `${prev.text}, ${text.slice(text.indexOf(tag) + tag.length)}`,
+            tone,
+            n,
+          };
+        return { text, tone, n };
+      }),
     []
   );
 
@@ -117,13 +142,31 @@ const App = () => {
       () => setToast(null),
       Math.min(9000, 2600 + toast.text.length * 40)
     );
+    // Keep a focused field in view above the toast.
+    const active = document.activeElement;
+    if (active && body.current?.contains(active))
+      active.scrollIntoView({ block: 'nearest' });
     return () => clearTimeout(t);
   }, [toast]);
 
+  const closeHowTo = useCallback(() => {
+    setHowTo(false);
+    // First run has no opener: park focus on the page body.
+    setTimeout(() => {
+      if (document.activeElement === document.body) body.current?.focus();
+    }, 0);
+    try {
+      localStorage.setItem('mm-howto', 'seen');
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const closed = !!view?.result;
   useEffect(() => {
     // Braces matter: newer browsers return a promise from scrollTo.
     void body.current?.scrollTo(0, 0);
-  }, [tab, view?.card.id]);
+  }, [tab, view?.card.id, closed]);
 
   const caseId = view?.card.id;
   // Moves are sent one at a time, in order.
@@ -137,9 +180,15 @@ const App = () => {
             action
           );
           setView(r.view);
+          if (action.type === 'submit')
+            void request<Home>('/api/home').then(setHome, () => undefined);
           if (action.type === 'submit' || action.type === 'replayCase')
             setTab(action.type === 'submit' ? 'theory' : 'scene');
-          if (r.feedback && action.type !== 'hint') {
+          if (
+            r.feedback &&
+            action.type !== 'hint' &&
+            !(action.type === 'puzzle' && r.feedback.tone === 'miss')
+          ) {
             notify(r.feedback.text, r.feedback.tone);
             play(r.feedback.tone === 'miss' ? 'miss' : 'file');
           }
@@ -192,7 +241,7 @@ const App = () => {
   const unread = view.evidence.filter((e) => e.isNew).length;
 
   return (
-    <div className="app">
+    <div className="app" data-toast={toast ? 'true' : undefined}>
       <header className="topbar">
         <button
           className="icon-btn"
@@ -223,11 +272,16 @@ const App = () => {
         </button>
       </header>
       {lead && (
-        <button className="lead" onClick={() => setTab(lead.tab)}>
+        <button
+          className="lead"
+          title={`Lead: ${lead.text}`}
+          aria-label={`Lead: ${lead.text}`}
+          onClick={() => setTab(lead.tab)}
+        >
           <b>Lead</b> {lead.text}
         </button>
       )}
-      <main className="body" ref={body} data-busy={pending > 0}>
+      <main className="body" ref={body} tabIndex={-1} data-busy={pending > 0}>
         {tab === 'scene' && <SceneTab {...props} />}
         {tab === 'people' && <PeopleTab {...props} key={view.card.id} />}
         {tab === 'files' && <FilesTab {...props} key={view.card.id} />}
@@ -242,6 +296,8 @@ const App = () => {
               onThisPost={view.card.id === home.postCase.id}
               openDesk={setDesk}
               notify={notify}
+              streak={home.streak}
+              subreddit={home.subreddit}
             />
           ) : (
             <TheoryTab {...props} />
@@ -262,7 +318,13 @@ const App = () => {
               {t.id === 'theory' && view.result ? 'Verdict' : t.label}
             </span>
             {t.id === 'files' && unread > 0 && (
-              <i className="badge-count">{unread}</i>
+              <i
+                className="badge-count"
+                role="img"
+                aria-label={`${unread} unread exhibits`}
+              >
+                {unread > 9 ? '9+' : unread}
+              </i>
             )}
           </button>
         ))}
@@ -273,9 +335,20 @@ const App = () => {
             key={toast.n}
             className="toast"
             data-tone={toast.tone}
+            aria-label={toast.text}
             onClick={() => setToast(null)}
           >
-            {toast.text}
+            <Icon
+              name={
+                toast.tone === 'good'
+                  ? 'check'
+                  : toast.tone === 'miss'
+                    ? 'close'
+                    : 'hint'
+              }
+              size={18}
+            />
+            <span className="toast-text">{toast.text}</span>
           </button>
         )}
       </div>
@@ -304,6 +377,17 @@ const App = () => {
             </p>
           )}
           <p className="fine">
+            <button
+              className="link"
+              onClick={() => {
+                setHints(false);
+                setHowTo(true);
+              }}
+            >
+              How to play
+            </button>
+          </p>
+          <p className="fine">
             Hints cost at most {view.hintCost * view.hintsTotal} points in
             total.
           </p>
@@ -314,6 +398,10 @@ const App = () => {
           <Desk
             page={desk}
             setPage={setDesk}
+            onHowTo={() => {
+              setDesk(null);
+              setHowTo(true);
+            }}
             home={home}
             current={view.card.id}
             notify={notify}
@@ -329,6 +417,7 @@ const App = () => {
           />
         </Sheet>
       )}
+      {howTo && <HowTo onClose={closeHowTo} />}
     </div>
   );
 };

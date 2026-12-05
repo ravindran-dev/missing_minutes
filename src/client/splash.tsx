@@ -9,6 +9,16 @@ import { request } from './api';
 import { Scene } from './art/Scene';
 import { caseNo, Stars } from './ui';
 
+const LEVEL = { 1: 'Easy', 2: 'Medium', 3: 'Hard' } as const;
+
+/** "2026-12-05" as "5 Dec" in the player's locale. */
+const shortDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+
 const Splash = () => {
   const [home, setHome] = useState<Home | null>(null);
   const [failed, setFailed] = useState(false);
@@ -30,7 +40,16 @@ const Splash = () => {
     <main className="cover">
       <div className="folder">
         <p className="cover-top">
-          <span>Confidential · {card ? caseNo(card.number) : 'Case file'}</span>
+          <span>
+            <span className="conf">Confidential · </span>
+            {card ? caseNo(card.number) : 'Case file'}
+            {home &&
+              ` · ${
+                home.postIsToday
+                  ? `Today · ${shortDate(home.today.date)}${home.today.rerun ? ' · from the vault' : ''}`
+                  : 'Cold case'
+              }`}
+          </span>
           <span className="mini-stamp" data-status={status}>
             {status === 'closed'
               ? 'Closed'
@@ -88,12 +107,7 @@ const Splash = () => {
         </button>
         <p className="cover-foot">
           {card && <Stars n={card.difficulty} />}
-          <span>
-            {home?.postIsToday
-              ? `Today’s case · ${home.today.date}${home.today.rerun ? ' · from the vault' : ''}`
-              : 'A cold case'}
-            {' · 3–5 min · Fiction'}
-          </span>
+          <span>Fiction · 3–5 min{card && ` · ${LEVEL[card.difficulty]}`}</span>
         </p>
       </div>
     </main>

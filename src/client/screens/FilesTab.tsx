@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../art/Icon';
 import { Empty, EvidenceCard, exhibit, Sheet } from '../ui';
 import type { CaseProps } from './types';
@@ -8,6 +8,12 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
   const [answer, setAnswer] = useState('');
   const [draft, setDraft] = useState('');
   const [bulletin, setBulletin] = useState(false);
+  const [miss, setMiss] = useState<string | null>(null);
+  const answerBox = useRef<HTMLInputElement>(null);
+  // Tags stay for this visit even after the badge clears.
+  const [fresh] = useState(
+    () => new Set(view.evidence.filter((x) => x.isNew).map((x) => x.id))
+  );
   const e = view.evidence.find((x) => x.id === open);
   const required = view.evidence.filter((x) => !x.bonus).length;
   const hasNew = view.evidence.some((x) => x.isNew);
@@ -15,13 +21,31 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
     (x) => x.source === 'Evidence bulletin'
   );
 
-  // Badges stay while the player is looking and clear when they leave.
+  // The badge clears after a moment of looking, or on leaving if still unseen.
+  const unseen = useRef(hasNew);
+  const sent = useRef(false);
+  const sendRef = useRef(send);
+  useEffect(() => {
+    unseen.current = hasNew;
+    sendRef.current = send;
+  });
+  useEffect(() => {
+    if (!hasNew) {
+      sent.current = false;
+      return;
+    }
+    const t = setTimeout(() => {
+      sent.current = true;
+      void sendRef.current({ type: 'seen' });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [hasNew]);
   useEffect(
     () => () => {
-      if (hasNew) void send({ type: 'seen' });
+      if (unseen.current && !sent.current)
+        void sendRef.current({ type: 'seen' });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [hasNew]
+    []
   );
 
   return (
@@ -48,6 +72,7 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
               <EvidenceCard
                 key={x.id}
                 e={x}
+                showNew={fresh.has(x.id) || x.isNew}
                 onClick={() => {
                   setOpen(x.id);
                   setDraft(x.note);
@@ -74,13 +99,26 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
             <form
               onSubmit={(ev) => {
                 ev.preventDefault();
-                if (answer.trim()) void send({ type: 'puzzle', answer });
+                if (!answer.trim()) return;
+                void (async () => {
+                  const fb = await send({ type: 'puzzle', answer });
+                  if (fb?.tone === 'miss') {
+                    setMiss(fb.text);
+                    answerBox.current?.focus();
+                    answerBox.current?.select();
+                  }
+                })();
               }}
             >
               <input
+                ref={answerBox}
                 value={answer}
                 maxLength={40}
-                onChange={(ev) => setAnswer(ev.target.value)}
+                aria-describedby={miss ? 'puzzle-miss' : undefined}
+                onChange={(ev) => {
+                  setAnswer(ev.target.value);
+                  setMiss(null);
+                }}
                 aria-label="Your answer"
                 placeholder="Your answer"
                 autoCapitalize="characters"
@@ -89,6 +127,12 @@ export const FilesTab = ({ view, send, busy, go }: CaseProps) => {
                 Try it
               </button>
             </form>
+          )}
+          {miss && (
+            <p className="puzzle-miss" id="puzzle-miss" role="alert">
+              <Icon name="close" size={16} />
+              {miss}
+            </p>
           )}
         </article>
         <article className="envelope">

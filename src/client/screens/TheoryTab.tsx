@@ -32,6 +32,7 @@ const Choice = ({
 
 export const TheoryTab = ({ view, send, busy, go }: CaseProps) => {
   const [confirm, setConfirm] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [local, setLocal] = useState<TheoryDraft | null>(null);
   const t = local ?? view.theory;
 
@@ -118,12 +119,23 @@ export const TheoryTab = ({ view, send, busy, go }: CaseProps) => {
       )}
       <button
         className="btn wide red"
-        disabled={busy || !view.readyToSubmit}
-        onClick={() =>
-          confirm ? void send({ type: 'submit' }) : setConfirm(true)
-        }
+        disabled={busy || submitting || !view.readyToSubmit}
+        aria-busy={submitting || undefined}
+        onClick={async () => {
+          if (!confirm) return setConfirm(true);
+          setSubmitting(true);
+          try {
+            await send({ type: 'submit' });
+          } finally {
+            setSubmitting(false);
+          }
+        }}
       >
-        {confirm ? 'Confirm: close the case' : 'Submit theory'}
+        {submitting
+          ? 'Sealing the file…'
+          : confirm
+            ? 'Confirm: close the case'
+            : 'Submit theory'}
       </button>
     </section>
   );

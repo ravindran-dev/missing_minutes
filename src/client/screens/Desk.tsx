@@ -502,6 +502,7 @@ type DeskProps = {
   onOpen: (id: string) => void;
   onErased: () => void;
   notify: (t: string) => void;
+  onHowTo?: () => void;
 };
 
 export const Desk = ({
@@ -512,6 +513,7 @@ export const Desk = ({
   onOpen,
   onErased,
   notify,
+  onHowTo,
 }: DeskProps) => (
   <>
     <nav className="desk-nav" aria-label="Detective desk">
@@ -530,5 +532,12 @@ export const Desk = ({
     {page === 'weekly' && <WeeklyPage />}
     {page === 'community' && <Community home={home} caseId={current} />}
     {page === 'profile' && <ProfilePage onErased={onErased} notify={notify} />}
+    {onHowTo && (
+      <p className="fine">
+        <button className="link" onClick={onHowTo}>
+          How to play
+        </button>
+      </p>
+    )}
   </>
 );
