@@ -1,7 +1,8 @@
-// LOCAL PREVIEW ONLY: in-memory data and a fake Reddit. Nothing here ships to Devvit.
+// Browser demo and local preview use a simulated Reddit account.
 import { createApp } from '../../src/server/app';
 import type { RedditGateway } from '../../src/server/services/reddit';
 import { memoryStore } from '../../src/server/store/memory';
+import type { Store } from '../../src/server/store/store';
 
 const reddit: RedditGateway = {
   username: async () => 'local_detective',
@@ -19,14 +20,15 @@ const reddit: RedditGateway = {
   subscribe: async () => {},
 };
 
-export const app = createApp({
-  store: memoryStore(),
-  reddit,
-  now: () => Date.now(),
-  request: () => ({
-    userId: 't2_local',
-    postId: 't3_preview',
-    subredditName: 'preview',
-    postCaseId: undefined,
-  }),
-});
+export const createPreviewApp = (store: Store = memoryStore()) =>
+  createApp({
+    store,
+    reddit,
+    now: () => Date.now(),
+    request: () => ({
+      userId: 't2_local',
+      postId: 't3_preview',
+      subredditName: 'preview',
+      postCaseId: undefined,
+    }),
+  });

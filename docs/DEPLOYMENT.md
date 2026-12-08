@@ -1,21 +1,19 @@
 # Deployment checklist
 
-Nothing has been uploaded yet: the CLI on the build machine was not logged in.
+Devvit version 0.0.1 was uploaded as a private build and installed in the public playtest subreddit. Case #001 is pinned as the submission demo. The subreddit description is “A new 60-second mystery every day.” User flair is enabled.
 
-## Steps
+## Future uploads
 
 1. `npm install && npm run check`
 2. `npm run login`
-3. `npm run deploy` — uploads privately. The first upload registers the app. If `missing-minute` is taken, choose another name (3–20 chars, lowercase) and update `name` in `devvit.json`. If the CLI asks you to initialise first, run `npx devvit init` inside this folder.
-4. Create a small public subreddit you moderate (suggested `r/TheMissingMinute`, subject to availability; unpublished apps need fewer than 200 members).
-5. `npx devvit playtest r/<yoursubreddit>` — installs the app. Installing creates today's case post.
-6. In the subreddit menu choose **Missing Minute: post a demo case → #1 The Vanishing Diamond**. Pin that post.
-7. Do **not** run `devvit publish`.
+3. `npm run deploy` uploads a private version to the registered app, `the-missing-minute`.
+4. To update the existing playtest installation, run `npx devvit install r/the_missing_minut_dev` after uploading. Verify the existing demo post from a non-moderator account.
+5. The hackathon asks entrants to wait until after the event for publishing review. [Hackathon guidance](https://redditgameofday2026.devpost.com/)
 
 ## The two submission links
 
-- **App listing:** `https://developers.reddit.com/apps/<app-name>` (the CLI prints it after upload).
-- **Demo post:** open the pinned post and copy its URL (`https://www.reddit.com/r/<sub>/comments/<id>/…`). Check it in a signed-in window that is not a moderator.
+- **App listing** [The Missing Minute on Devvit](https://developers.reddit.com/apps/the-missing-minute)
+- **Demo post** [Case #001: The Vanishing Diamond](https://www.reddit.com/r/the_missing_minut_dev/comments/1ye2kx2/the_missing_minute_001_the_vanishing_diamond/)
 
 ## Verify on Reddit (cannot be confirmed locally)
 
@@ -24,7 +22,8 @@ Nothing has been uploaded yet: the CLI on the build machine was not logged in.
 - [ ] Progress survives closing and reopening
 - [ ] Theory comment is created and stickied on new posts
 - [ ] Menu forms open and submit (schedule preview, manage cases, reset)
-- [ ] Scheduler fires at 00:01 and 14:00 UTC, and `account-sweep` hourly without errors (`npx devvit logs <sub>`)
+- [x] The scheduled 14:00 UTC evidence drop appeared on December 6, 2026.
+- [ ] Verify the 00:01 UTC daily case and the `account-sweep` job on Reddit (`npx devvit logs r/the_missing_minut_dev`).
 - [ ] "Post my verdict as a comment" works from a second account. Posting as the user may be restricted for unapproved apps; if it fails the player sees a message and nothing else is affected. Confirm against the current userActions documentation, and remove the button if it cannot work for judges
 - [ ] "Wear my rank as flair" works (user flair must be enabled in the subreddit)
 - [ ] "Join r/..." on the verdict card subscribes the signed-in user (`reddit.subscribeToCurrentSubreddit`, runs as the user) and then shows "Joined"; on failure the button disappears and nothing else is affected

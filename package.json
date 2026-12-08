@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:demo": "vite build --config tools/preview.vite.config.ts",
     "dev": "devvit playtest",
     "login": "devvit login",
     "deploy": "npm run check && devvit upload",

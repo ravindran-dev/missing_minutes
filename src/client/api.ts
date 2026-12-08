@@ -1,4 +1,5 @@
 import type { ApiError } from '../shared/api';
+import { fetchApi } from './api-transport';
 
 export class RequestFailed extends Error {
   constructor(
@@ -12,7 +13,7 @@ export class RequestFailed extends Error {
 const once = async <T>(path: string, body?: unknown): Promise<T> => {
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await fetchApi(path, {
       signal: AbortSignal.timeout(12_000),
       ...(body === undefined
         ? {}

@@ -5,11 +5,27 @@ import { defineConfig } from 'vite';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   root: path.join(root, 'src/client'),
   resolve: {
     alias: {
       '@devvit/web/client': path.join(root, 'tools/preview/devvit-client.ts'),
+      ...(command === 'build' && {
+        './api-transport': path.join(
+          root,
+          'tools/preview/browser-transport.ts'
+        ),
+      }),
+    },
+  },
+  build: {
+    outDir: path.join(root, 'dist/demo'),
+    emptyOutDir: true,
+    rolldownOptions: {
+      input: [
+        path.join(root, 'src/client/splash.html'),
+        path.join(root, 'src/client/game.html'),
+      ],
     },
   },
   server: { port: 5199, strictPort: true, fs: { allow: [root] } },
@@ -18,10 +34,10 @@ export default defineConfig({
     {
       name: 'preview-api',
       async configureServer(server) {
-        const { app } = await server.ssrLoadModule(
+        const { createPreviewApp } = await server.ssrLoadModule(
           path.join(root, 'tools/preview/server.ts')
         );
-        const listen = getRequestListener(app.fetch);
+        const listen = getRequestListener(createPreviewApp().fetch);
         server.middlewares.use((req, res, next) => {
           if (req.url?.startsWith('/api/')) void listen(req, res);
           else next();
@@ -32,4 +48,4 @@ export default defineConfig({
       },
     },
   ],
-});
+}));

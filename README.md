@@ -27,6 +27,7 @@ Node 24 or newer, npm, and (for deployment) a Reddit account.
 ```bash
 npm install
 npm run preview:local    # play in your browser at http://localhost:5199/splash.html (in-memory demo data, fake Reddit)
+npm run build:demo       # build the standalone browser demo into dist/demo
 npm run test             # unit and integration tests
 npm run validate:cases   # content validator only
 npm run test:types
@@ -36,6 +37,10 @@ npm run check            # all of the above
 npm run test:e2e         # real-browser suite: all cases, accessibility, keyboard (needs Google Chrome; or set E2E_CHANNEL=bundled with PLAYWRIGHT_BROWSERS_PATH to use Playwright's headless shell instead)
 npm run record:demo      # re-records demo/missing-minute-demo.mp4 (needs Chrome and ffmpeg)
 ```
+
+## Publish the browser demo on Vercel
+
+Import the repository into Vercel or run `npx vercel deploy --prod` while signed in. The included `vercel.json` opens the case cover at `/`. The demo runs in the browser with simulated Reddit interactions and saves progress for the current tab. For Devpost, use the Vercel URL as an additional browser demo link alongside the Reddit interactive post and Devvit app listing.
 
 ## Upload and playtest on Reddit
 
@@ -70,6 +75,6 @@ docs           architecture, authoring, privacy, deployment, submission
 
 ## Status
 
-Built, type-checked, linted and tested; all fourteen cases are played end to end through the interface in a local browser harness. No blind human playtest yet. **Not yet uploaded to Reddit**; behaviour that only Reddit can confirm is listed in the deployment checklist.
+Built, type-checked, linted and tested. All fourteen cases have been exercised in the local browser harness. Devvit version 0.0.1 is installed in the public playtest community. See the [deployment checklist](docs/DEPLOYMENT.md) for live Reddit checks. [Play Case #001 on Reddit](https://www.reddit.com/r/the_missing_minut_dev/comments/1ye2kx2/the_missing_minute_001_the_vanishing_diamond/)
 
 Licensed BSD-3-Clause (project scaffold from Reddit's `devvit-template-react`). Fonts: IBM Plex Sans, IBM Plex Mono, Newsreader (SIL OFL). All illustrations and stories are original.

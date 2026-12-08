@@ -1,10 +1,25 @@
 import type { Store } from './store';
 
-/** In-memory Store used by tests and the local preview. Never used on Reddit. */
-export const memoryStore = (now: () => number = Date.now): Store => {
-  const strings = new Map<string, { v: string; until?: number }>();
-  const hashes = new Map<string, Map<string, string>>();
-  const zsets = new Map<string, Map<string, number>>();
+type Entry = { v: string; until?: number };
+
+export type MemorySnapshot = {
+  strings: [string, Entry][];
+  hashes: [string, [string, string][]][];
+  zsets: [string, [string, number][]][];
+};
+
+/** In-memory Store used by tests and previews. */
+export const memoryStore = (
+  now: () => number = Date.now,
+  initial?: MemorySnapshot
+): Store & { snapshot(): MemorySnapshot } => {
+  const strings = new Map(initial?.strings);
+  const hashes = new Map(
+    initial?.hashes.map(([k, values]) => [k, new Map(values)])
+  );
+  const zsets = new Map(
+    initial?.zsets.map(([k, values]) => [k, new Map(values)])
+  );
   const live = (key: string) => {
     const e = strings.get(key);
     if (e?.until !== undefined && e.until <= now()) {
@@ -19,6 +34,13 @@ export const memoryStore = (now: () => number = Date.now): Store => {
     return h;
   };
   return {
+    snapshot() {
+      return {
+        strings: [...strings],
+        hashes: [...hashes].map(([k, values]) => [k, [...values]]),
+        zsets: [...zsets].map(([k, values]) => [k, [...values]]),
+      };
+    },
     async get(k) {
       return live(k)?.v;
     },

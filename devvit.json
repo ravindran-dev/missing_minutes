@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "missing-minute",
+  "name": "the-missing-minute",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -45,5 +45,6 @@
       "account-sweep": { "endpoint": "/internal/scheduler/account-sweep", "cron": "17 * * * *" }
     }
   },
-  "scripts": { "dev": "vite build --watch", "build": "vite build" }
+  "scripts": { "dev": "vite build --watch", "build": "vite build" },
+  "dev": { "subreddit": "the_missing_minut_dev" }
 }
